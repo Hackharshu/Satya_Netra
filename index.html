@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SATYA-NETRA | TruthGuard AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: '#000000',
+              navyval: '#050505',
+              cyan: '#39FF14', // Neon Green
+              cyanDim: 'rgba(57, 255, 20, 0.3)',
+              amber: '#FFD700',
+              danger: '#FF3333',
+              safe: '#00FF41',
+              offwhite: '#E0E0E0',
+            },
+            fontFamily: {
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', "Liberation Mono", "Courier New", 'monospace'],
+              sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', "Segoe UI", 'Roboto', "Helvetica Neue", 'Arial', 'sans-serif'],
+            },
+            animation: {
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'glitch': 'glitch 1s linear infinite',
+              'spin-slow': 'spin 10s linear infinite',
+              'spin-reverse': 'spin 5s linear infinite reverse',
+              'flicker': 'flicker 0.15s infinite',
+              'scan-vertical': 'scanVertical 2s linear infinite',
+              'typing': 'typing 3.5s steps(40, end)',
+            },
+            keyframes: {
+              glitch: {
+                '2%, 64%': { transform: 'translate(2px,0) skew(0deg)' },
+                '4%, 60%': { transform: 'translate(-2px,0) skew(0deg)' },
+                '62%': { transform: 'translate(0,0) skew(5deg)' },
+              },
+              flicker: {
+                '0%': { opacity: '0.97' },
+                '5%': { opacity: '0.95' },
+                '10%': { opacity: '0.9' },
+                '15%': { opacity: '0.95' },
+                '20%': { opacity: '0.99' },
+                '50%': { opacity: '0.95' },
+                '55%': { opacity: '0.9' },
+                '60%': { opacity: '0.99' },
+                '100%': { opacity: '0.97' },
+              },
+              scanVertical: {
+                '0%': { top: '-10%', opacity: '0' },
+                '10%': { opacity: '0.5' },
+                '90%': { opacity: '0.5' },
+                '100%': { top: '110%', opacity: '0' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #000000;
+        color: #F0F0F0;
+        overflow-x: hidden;
+      }
+      
+      /* CRT Scanline Effect */
+      body::before {
+        content: " ";
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+        z-index: 9999;
+        background-size: 100% 2px, 3px 100%;
+        pointer-events: none;
+      }
+
+      /* Custom Scrollbar for Command Center Feel */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000000; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #111; 
+        border: 1px solid #333;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #39FF14; 
+        box-shadow: 0 0 10px #39FF14;
+      }
+
+      .text-glow {
+        text-shadow: 0 0 5px rgba(57, 255, 20, 0.6);
+      }
+      
+      .text-glow-red {
+        text-shadow: 0 0 5px rgba(255, 51, 51, 0.6);
+      }
+      
+      .crt-flicker {
+        animation: flicker 0.15s infinite;
+        pointer-events: none;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.12.0",
+    "clsx": "https://esm.sh/clsx@^2.1.1"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
